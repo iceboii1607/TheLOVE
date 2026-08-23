@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="theme-color" content="#ff3b6b">
+  <meta name="description" content="TheLOVE - Tìm bạn và nhắn tin">
+
+  <title>TheLOVE ❤️</title>
+
+  <link rel="manifest" href="./manifest.json">
+
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+  <div id="loadingScreen" class="screen center-screen">
+    <div class="logo-big">❤️</div>
+    <h1>TheLOVE</h1>
+    <p>Đang tải...</p>
+  </div>
+
+
+  <!-- LOGIN -->
+
+  <div id="loginScreen" class="screen hidden center-screen">
+
+    <div class="logo-big">❤️</div>
+
+    <h1>TheLOVE</h1>
+
+    <p class="subtitle">
+      Tìm bạn, kết nối và trò chuyện
+    </p>
+
+    <button id="googleLoginBtn" class="google-btn">
+      <span>G</span>
+      Tiếp tục với Google
+    </button>
+
+  </div>
+
+
+  <!-- SETUP PROFILE -->
+
+  <div id="setupScreen" class="screen hidden">
+
+    <div class="setup-container">
+
+      <h2>Thiết lập tài khoản ❤️</h2>
+
+      <p>Hoàn thành thông tin để bắt đầu sử dụng TheLOVE.</p>
+
+
+      <div class="avatar-upload">
+
+        <img
+          id="avatarPreview"
+          src=""
+          alt="Avatar"
+          class="avatar-preview"
+        >
+
+        <label for="avatarInput" class="avatar-label">
+          Chọn ảnh đại diện
+        </label>
+
+        <input
+          type="file"
+          id="avatarInput"
+          accept="image/*"
+        >
+
+      </div>
+
+
+      <label>Tên hiển thị</label>
+
+      <input
+        id="displayNameInput"
+        type="text"
+        placeholder="Ví dụ: Thái Vui"
+      >
+
+
+      <label>ID người dùng</label>
+
+      <input
+        id="userIdInput"
+        type="text"
+        placeholder="Ví dụ: thaivui123"
+      >
+
+      <small>
+        ID chỉ dùng chữ cái, số và dấu gạch dưới.
+      </small>
+
+
+      <label>Ngày tháng năm sinh</label>
+
+      <input
+        id="birthdayInput"
+        type="date"
+      >
+
+
+      <label>Quê quán</label>
+
+      <input
+        id="hometownInput"
+        type="text"
+        placeholder="Ví dụ: Cần Thơ"
+      >
+
+
+      <label>Giới tính</label>
+
+      <select id="genderInput">
+
+        <option value="">-- Chọn giới tính --</option>
+
+        <option value="Nam">Nam</option>
+
+        <option value="Nữ">Nữ</option>
+
+        <option value="LGBTQ+">LGBTQ+</option>
+
+      </select>
+
+
+      <label>Bạn muốn tìm</label>
+
+      <div class="checkbox-group">
+
+        <label class="checkbox-item">
+          <input
+            type="checkbox"
+            value="Nam"
+            class="interestedCheckbox"
+          >
+          Nam
+        </label>
+
+        <label class="checkbox-item">
+          <input
+            type="checkbox"
+            value="Nữ"
+            class="interestedCheckbox"
+          >
+          Nữ
+        </label>
+
+        <label class="checkbox-item">
+          <input
+            type="checkbox"
+            value="LGBTQ+"
+            class="interestedCheckbox"
+          >
+          LGBTQ+
+        </label>
+
+      </div>
+
+
+      <button id="getLocationBtn" class="secondary-btn">
+        📍 Lấy vị trí hiện tại
+      </button>
+
+      <p id="locationText"></p>
+
+
+      <button id="saveProfileBtn" class="main-btn">
+        Hoàn thành thiết lập ❤️
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- MAIN APP -->
+
+  <div id="appScreen" class="screen hidden">
+
+
+    <!-- TOP -->
+
+    <header class="top-header">
+
+      <h2>TheLOVE ❤️</h2>
+
+      <div class="search-box">
+
+        <input
+          id="globalSearchInput"
+          type="text"
+          placeholder="🔍 Tìm ID hoặc tên..."
+        >
+
+        <button id="searchBtn">
+          Tìm
+        </button>
+
+      </div>
+
+    </header>
+
+
+    <!-- HOME PAGE -->
+
+    <main id="homePage" class="page">
+
+      <div class="page-title">
+
+        <h2>❤️ Khám phá</h2>
+
+        <button id="refreshHomeBtn">
+          Làm mới
+        </button>
+
+      </div>
+
+      <div id="userList" class="user-list">
+
+      </div>
+
+    </main>
+
+
+    <!-- MESSAGES PAGE -->
+
+    <main id="messagesPage" class="page hidden">
+
+      <h2>💬 Tin nhắn</h2>
+
+      <div id="chatList" class="chat-list">
+
+      </div>
+
+    </main>
+
+
+    <!-- FOLLOW PAGE -->
+
+    <main id="followPage" class="page hidden">
+
+      <h2>👥 Theo dõi</h2>
+
+      <div class="follow-tabs">
+
+        <button
+          class="follow-tab active"
+          data-tab="following"
+        >
+          Đang theo dõi
+        </button>
+
+        <button
+          class="follow-tab"
+          data-tab="followers"
+        >
+          Người theo dõi
+        </button>
+
+      </div>
+
+      <div id="followList">
+
+      </div>
+
+    </main>
+
+
+    <!-- SETTINGS PAGE -->
+
+    <main id="settingsPage" class="page hidden">
+
+      <h2>⚙️ Cài đặt</h2>
+
+      <div id="myProfileBox">
+
+      </div>
+
+
+      <button id="editProfileBtn" class="settings-btn">
+        ✏️ Đổi thông tin tài khoản
+      </button>
+
+
+      <button id="notificationBtn" class="settings-btn">
+        🔔 Bật thông báo tin nhắn
+      </button>
+
+
+      <button id="changeAccountBtn" class="settings-btn">
+        🔄 Đổi tài khoản
+      </button>
+
+
+      <button id="logoutBtn" class="settings-btn logout">
+        🚪 Đăng xuất
+      </button>
+
+
+      <button id="deleteAccountBtn" class="settings-btn delete">
+        🗑️ Xóa tài khoản
+      </button>
+
+    </main>
+
+
+    <!-- PROFILE PAGE -->
+
+    <main id="profilePage" class="page hidden">
+
+      <button id="backFromProfileBtn" class="back-btn">
+        ← Quay lại
+      </button>
+
+      <div id="profileContent">
+
+      </div>
+
+    </main>
+
+
+    <!-- CHAT PAGE -->
+
+    <main id="chatPage" class="page hidden">
+
+      <div class="chat-header">
+
+        <button id="backFromChatBtn" class="back-btn">
+          ←
+        </button>
+
+        <div id="chatUserInfo">
+
+        </div>
+
+      </div>
+
+
+      <div id="messagesContainer" class="messages-container">
+
+      </div>
+
+
+      <div class="message-input-area">
+
+        <input
+          id="messageInput"
+          type="text"
+          placeholder="Nhập tin nhắn..."
+        >
+
+        <button id="sendMessageBtn">
+          Gửi ❤️
+        </button>
+
+      </div>
+
+    </main>
+
+
+    <!-- BOTTOM NAVIGATION -->
+
+    <nav class="bottom-nav">
+
+      <button class="nav-btn active" data-page="homePage">
+        <span>🏠</span>
+        <small>Trang chủ</small>
+      </button>
+
+
+      <button class="nav-btn" data-page="messagesPage">
+        <span>💬</span>
+        <small>Tin nhắn</small>
+      </button>
+
+
+      <button class="nav-btn" data-page="followPage">
+        <span>👥</span>
+        <small>Theo dõi</small>
+      </button>
+
+
+      <button class="nav-btn" data-page="settingsPage">
+        <span>⚙️</span>
+        <small>Cài đặt</small>
+      </button>
+
+    </nav>
+
+  </div>
+
+
+  <!-- FIREBASE -->
+
+  <script type="module" src="./firebase-config.js"></script>
+
+  <script type="module" src="./app.js"></script>
+
+
+</body>
+</html>
